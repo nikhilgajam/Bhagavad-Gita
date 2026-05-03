@@ -768,7 +768,7 @@
         <div class="verse-header">
           <div>
             <div class="pill" id="languageChip">English</div>
-            <h2 id="verseTitle">Chapter 1 · Verse 1</h2>
+            <h2 id="verseTitle">Gita Dhyanam</h2>
           </div>
           <div class="meta">
             <span id="metaChapter">Chapter 1</span>
@@ -811,6 +811,28 @@
         16: 24,
         17: 28,
         18: 78
+      };
+
+      const chapterNames = {
+        0: "Gita Dhyanam",
+        1: "Arjuna Viṣhāda Yoga",
+        2: "Sānkhya Yoga",
+        3: "Karma Yoga",
+        4: "Jñāna Karma Sanyās Yoga",
+        5: "Karma Sanyās Yoga",
+        6: "Dhyāna Yog",
+        7: "Jñāna Vijñāna Yoga",
+        8: "Akṣhara Brahma Yoga",
+        9: "Rāja Vidyā Rāja Guhya Yoga",
+        10: "Vibhūti Yoga",
+        11: "Viśhwarūpa Darśhan Yoga",
+        12: "Bhakti Yoga",
+        13: "Kṣhetra Kṣhetrajña Vibhāga Yoga",
+        14: "Guṇa Traya Vibhāga Yoga",
+        15: "Puruṣhottama Yoga",
+        16: "Daivāsura Sampad Vibhāga Yoga",
+        17: "Śhraddhā Traya Vibhāga Yoga",
+        18: "Mokṣha Sanyāsa Yoga"
       };
 
       let lastRenderedContent = "";
@@ -958,7 +980,10 @@
       }
 
       function updateMeta() {
-        verseTitleEl.textContent = `Chapter ${state.chapter} · Verse ${state.verse}`;
+        // Fetch the actual name, fallback to "Chapter X" if not found
+        const chapterTitle = chapterNames[state.chapter] || `Chapter ${state.chapter}`;
+        
+        verseTitleEl.textContent = chapterTitle;
         metaChapterEl.textContent = `Chapter ${state.chapter}`;
         metaVerseEl.textContent = `Verse ${state.verse}`;
         languageChipEl.textContent = state.language;
